@@ -7,7 +7,6 @@ import BookingProvider from '@/components/booking/BookingProvider';
 import { SiteSchema } from '@/components/seo/StructuredData';
 import { clampDesc, ogImageUrl } from '@/lib/seo';
 import CookieConsent from '@/components/consent/CookieConsent';
-import WhatsAppFab from '@/components/booking/WhatsAppFab';
 
 const DEFAULT_TITLE = 'Managed Software Development Company in India | DIV';
 const DEFAULT_DESC = clampDesc(siteConfig.description);
@@ -107,7 +106,6 @@ export default function RootLayout({ children }) {
         </BookingProvider>
 
         {/* Analytics load only after opt-in (DPDP Act 2023). No preconnect to Google before consent. */}
-        <WhatsAppFab />
         <CookieConsent gaId={process.env.NEXT_PUBLIC_GA_ID} />
       </body>
     </html>

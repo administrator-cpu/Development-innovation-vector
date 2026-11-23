@@ -25,8 +25,8 @@ export default function Error({ error, reset }) {
             <span className="block font-serif font-normal italic">We&rsquo;ve been told.</span>
           </h1>
           <p className="mt-6 max-w-[58ch] text-[clamp(15px,1.3vw,18px)] leading-[1.55] text-pretty text-muted">
-            A temporary error stopped this page from loading. Try again — if it keeps happening, call or WhatsApp us on{' '}
-            <a href={`tel:${siteConfig.phoneHref}`} className="text-ink underline decoration-line underline-offset-4">{siteConfig.phone}</a>.
+            A temporary error stopped this page from loading. Try again — if it keeps happening, email us at{' '}
+            <a href={`mailto:${siteConfig.email}`} className="text-ink underline decoration-line underline-offset-4">{siteConfig.email}</a>.
           </p>
           {error?.digest ? (
             <p className="mt-3 font-mono text-[11px] text-muted">Reference: {error.digest}</p>

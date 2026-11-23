@@ -13,7 +13,7 @@ import { orgRef, pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'About DIV — Software Development Team in Noida',
   description:
-    'DIV (Development Innovation Vector Pvt Ltd) is a Noida engineering team that builds, hosts and runs business software on a 99.9% uptime SLA. Founded 2026 by Harsh Jha.',
+    'DIV (Development Innovation Vector Pvt Ltd) is a Noida engineering team that builds, hosts and runs business software on a 99.9% uptime SLA. Founded 2026 by Harsh Jha (Founder & Director) and Ayush Pathak (Co-founder).',
   ogSub: 'A small team that answers its own phone.',
   path: '/about',
 });
@@ -48,21 +48,32 @@ const culture = [
 const FOUNDER_PHOTO = '/images/team/harsh-jha-founder-div.jpg';
 const hasFounderPhoto = existsSync(path.join(process.cwd(), 'public', FOUNDER_PHOTO));
 
-const founder = {
+const people = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Harsh Jha',
-  jobTitle: 'Founder',
-  worksFor: orgRef,
-  ...(hasFounderPhoto ? { image: `${siteConfig.url}${FOUNDER_PHOTO}` } : {}),
-  url: `${siteConfig.url}/about`,
-  description: 'Drives scalable API architectures and high-availability cloud deployments at DIV.',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: 'Harsh Jha',
+      jobTitle: 'Founder & Director',
+      worksFor: orgRef,
+      ...(hasFounderPhoto ? { image: `${siteConfig.url}${FOUNDER_PHOTO}` } : {}),
+      url: `${siteConfig.url}/about`,
+      description: 'Drives scalable API architectures and high-availability cloud deployments at DIV.',
+    },
+    {
+      '@type': 'Person',
+      name: 'Ayush Pathak',
+      jobTitle: 'Co-founder',
+      worksFor: orgRef,
+      url: `${siteConfig.url}/about`,
+    },
+  ],
 };
 
 export default function AboutPage() {
   return (
     <InnerPage trail={[{ name: 'About', path: '/about' }]} current="/about">
-      <JsonLd data={founder} />
+      <JsonLd data={people} />
       <PageHero
         eyebrow="About DIV"
         title="A small team that"
@@ -125,7 +136,7 @@ export default function AboutPage() {
           {hasFounderPhoto ? (
             <Image
               src={FOUNDER_PHOTO}
-              alt="Harsh Jha, founder of DIV, a software development company in Noida"
+              alt="Harsh Jha, founder and director of DIV, a software development company in Noida"
               width={400}
               height={400}
               sizes="200px"
@@ -141,10 +152,29 @@ export default function AboutPage() {
           )}
           <div className="min-w-0 self-center">
             <h3 className="text-[clamp(24px,2.4vw,32px)] leading-[1.1] font-medium tracking-[-0.03em]">Harsh Jha</h3>
-            <p className="mt-1 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">Founder</p>
+            <p className="mt-1 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">Founder &amp; Director</p>
             <p className="mt-4 max-w-[54ch] text-[15px] leading-[1.65] text-[#3A3745]">
               Harsh drives DIV&rsquo;s work on scalable API architectures and high-availability cloud deployments — and
               still reviews the architecture of every system we take on.
+            </p>
+          </div>
+        </Reveal>
+        <Reveal
+          as="article"
+          delay={0.12}
+          className="mt-4 grid grid-cols-1 gap-8 rounded-[22px] border border-line bg-white p-6 sm:grid-cols-[200px_minmax(0,1fr)] sm:p-10"
+        >
+          <div
+            aria-hidden="true"
+            className="flex aspect-square w-full max-w-[200px] items-center justify-center rounded-2xl bg-paper font-serif text-[64px] text-muted italic"
+          >
+            AP
+          </div>
+          <div className="min-w-0 self-center">
+            <h3 className="text-[clamp(24px,2.4vw,32px)] leading-[1.1] font-medium tracking-[-0.03em]">Ayush Pathak</h3>
+            <p className="mt-1 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">Co-founder</p>
+            <p className="mt-4 max-w-[54ch] text-[15px] leading-[1.65] text-[#3A3745]">
+              Ayush co-founded DIV with Harsh and works alongside the engineering team on every system we build and run.
             </p>
           </div>
         </Reveal>

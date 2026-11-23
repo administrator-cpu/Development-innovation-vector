@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import BookingButton from '@/components/booking/BookingButton';
-import WhatsAppButton from '@/components/booking/WhatsAppButton';
+import EmailButton from '@/components/booking/EmailButton';
 
 export default function ContactSection() {
   return (
@@ -27,7 +27,7 @@ export default function ContactSection() {
             <BookingButton source="contact" ariaLabel="Book a call with DIV">
               Book a call
             </BookingButton>
-            <WhatsAppButton />
+            <EmailButton />
           </div>
         </div>
       </div>

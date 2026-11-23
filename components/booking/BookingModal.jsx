@@ -105,11 +105,11 @@ export default function BookingModal({ source = 'site', onClose }) {
     setStep('schedule');
   };
 
-  const waHref = useMemo(() => {
+  const mailHref = useMemo(() => {
     const text = `Hi DIV, I'm ${details.name || 'there'}. I'd like to talk about software for my business.${
       details.note ? ` ${details.note}` : ''
     }`;
-    return `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(text)}`;
+    return `mailto:${siteConfig.email}?subject=${encodeURIComponent('Software for my business')}&body=${encodeURIComponent(text)}`;
   }, [details.name, details.note]);
 
   const submit = async () => {
@@ -134,13 +134,13 @@ export default function BookingModal({ source = 'site', onClose }) {
           setErrors(data.errors);
           setStep('details');
         } else {
-          setFormError(data.error || 'Something went wrong. Please try WhatsApp.');
+          setFormError(data.error || 'Something went wrong. Please email us at info@thediv.in.');
         }
         return;
       }
       setStep('success');
     } catch {
-      setFormError('Network error. Please try again or use WhatsApp.');
+      setFormError('Network error. Please try again or email us at info@thediv.in.');
     } finally {
       setSubmitting(false);
     }
@@ -331,7 +331,7 @@ export default function BookingModal({ source = 'site', onClose }) {
               >
                 <p className="text-[13.5px] leading-[1.5] text-muted">
                   {BOOKING.durationMins}-minute call with an engineer · times in {BOOKING.timeZoneLabel}.
-                  Skip this if you&rsquo;d rather just chat on WhatsApp.
+                  Skip this if you&rsquo;d rather just email us.
                 </p>
 
                 <p className="mt-6 font-mono text-[10px] tracking-[0.18em] text-muted uppercase">Date</p>
@@ -414,13 +414,10 @@ export default function BookingModal({ source = 'site', onClose }) {
                         : 'Book a call'}
                   </button>
                   <a
-                    href={waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={mailHref}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-4 text-[15px] font-medium text-ink transition-colors duration-200 hover:border-ink/40"
                   >
-                    <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#25D366]" />
-                    Chat on WhatsApp instead
+                    Email us instead
                   </a>
                   <button
                     type="button"
@@ -451,13 +448,10 @@ export default function BookingModal({ source = 'site', onClose }) {
                 </p>
                 <div className="mt-7 flex flex-col gap-2.5">
                   <a
-                    href={waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={mailHref}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line bg-white px-6 py-4 text-[15px] font-medium text-ink hover:border-ink/40"
                   >
-                    <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#25D366]" />
-                    Send us context on WhatsApp
+                    Send us context by email
                   </a>
                   <button
                     type="button"

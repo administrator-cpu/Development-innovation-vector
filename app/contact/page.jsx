@@ -3,19 +3,19 @@ import PageHero from '@/components/ui/PageHero';
 import Reveal from '@/components/motion/Reveal';
 import ContactForm from '@/components/contact/ContactForm';
 import BookingButton from '@/components/booking/BookingButton';
-import WhatsAppButton from '@/components/booking/WhatsAppButton';
+import EmailButton from '@/components/booking/EmailButton';
 import JsonLd from '@/components/seo/JsonLd';
-import { siteConfig, fullAddress } from '@/lib/siteConfig';
+import { siteConfig } from '@/lib/siteConfig';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Contact DIV — Software Development Company, Noida',
-  description: `Talk to a DIV engineer about your software project. Call or WhatsApp ${siteConfig.phone} (24/7), email ${siteConfig.email}, or visit us in Sector 31, Noida.`,
-  ogSub: `${siteConfig.phone} · ${siteConfig.email}`,
+  description: `Talk to a DIV engineer about your software project. Email ${siteConfig.email} or book a call — we reply within one business day.`,
+  ogSub: siteConfig.email,
   path: '/contact',
 });
 
-// LocalBusiness schema — mirrors the Google Business Profile N.A.P. exactly.
+// ProfessionalService schema — email is the only published contact channel.
 const localBusiness = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -25,31 +25,19 @@ const localBusiness = {
   url: siteConfig.url,
   image: `${siteConfig.url}${siteConfig.ogImage}`,
   logo: `${siteConfig.url}${siteConfig.logo}`,
-  telephone: siteConfig.phoneHref,
   email: siteConfig.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: siteConfig.address.street,
     addressLocality: siteConfig.address.city,
     addressRegion: siteConfig.address.region,
-    postalCode: siteConfig.address.postalCode,
     addressCountry: siteConfig.address.country,
   },
-  openingHoursSpecification: {
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '00:00',
-    closes: '23:59',
-  },
-  hasMap: siteConfig.mapsUrl,
   areaServed: { '@type': 'Country', name: 'India' },
   parentOrganization: { '@id': `${siteConfig.url}/#organization` },
   sameAs: siteConfig.sameAs,
 };
 
 const channels = [
-  { label: 'Call', value: siteConfig.phone, href: `tel:${siteConfig.phoneHref}`, note: 'Open 24/7 — an engineer answers.' },
-  { label: 'WhatsApp', value: siteConfig.phone, href: `https://wa.me/${siteConfig.whatsapp}`, note: 'Fastest for quick questions.', external: true },
   { label: 'Email', value: siteConfig.email, href: `mailto:${siteConfig.email}`, note: 'Reply within one business day.' },
 ];
 
@@ -66,7 +54,7 @@ export default function ContactPage() {
         <BookingButton tone="dark" source="contact-page">
           Book a call
         </BookingButton>
-        <WhatsAppButton />
+        <EmailButton />
       </PageHero>
 
       <section className="mx-auto max-w-[1320px] px-5 pt-10 sm:px-10 sm:pt-16">
@@ -78,25 +66,17 @@ export default function ContactPage() {
 
           <Reveal delay={0.08} className="flex flex-col gap-5">
             <div className="rounded-[22px] bg-navy p-7 text-white sm:p-9">
-              <h2 className="font-mono text-[10.5px] tracking-[0.16em] text-white/70 uppercase">Office</h2>
-              <address className="mt-4 text-[clamp(19px,1.8vw,24px)] leading-[1.35] font-medium tracking-[-0.02em] not-italic">
+              <h2 className="font-mono text-[10.5px] tracking-[0.16em] text-white/70 uppercase">Who you&rsquo;ll talk to</h2>
+              <p className="mt-4 text-[clamp(19px,1.8vw,24px)] leading-[1.35] font-medium tracking-[-0.02em]">
                 {siteConfig.legalName}
-                <br />
-                {siteConfig.address.street}
-                <br />
-                {siteConfig.address.city}, {siteConfig.address.region} {siteConfig.address.postalCode}
-                <br />
-                {siteConfig.address.countryName}
-              </address>
-              <p className="mt-4 text-[13.5px] text-white/80">{siteConfig.hours.label}</p>
-              <a
-                href={siteConfig.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[13.5px] font-medium text-ink transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-0.5"
-              >
-                Open in Google Maps ↗
-              </a>
+              </p>
+              <ul className="m-0 mt-4 flex list-none flex-col gap-1.5 p-0 text-[14px] text-white/80">
+                {siteConfig.founders.map((f) => (
+                  <li key={f.name}>
+                    {f.name} — {f.role}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <ul className="m-0 flex list-none flex-col rounded-[22px] border border-line bg-white p-0">

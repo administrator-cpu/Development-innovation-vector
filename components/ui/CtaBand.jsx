@@ -1,5 +1,5 @@
 import BookingButton from '@/components/booking/BookingButton';
-import WhatsAppButton from '@/components/booking/WhatsAppButton';
+import EmailButton from '@/components/booking/EmailButton';
 
 /** Closing CTA used on every inner page. Navy card, no image — keeps inner pages light. */
 export default function CtaBand({
@@ -16,7 +16,7 @@ export default function CtaBand({
         </h2>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
           <BookingButton source={source}>Book a call</BookingButton>
-          <WhatsAppButton />
+          <EmailButton />
         </div>
       </div>
     </section>

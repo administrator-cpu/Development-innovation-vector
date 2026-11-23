@@ -72,12 +72,10 @@ export default function EngagementFinderSection() {
             </div>
             {r.done ? (
               <a
-                href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(text)}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${siteConfig.email}?subject=${encodeURIComponent('Engagement enquiry')}&body=${encodeURIComponent(text)}`}
                 className="inline-flex min-h-11 flex-none items-center gap-2.5 rounded-full bg-lime px-5 py-3 text-sm font-medium whitespace-nowrap text-ink"
               >
-                {r.cta} on WhatsApp →
+                {r.cta} by email →
               </a>
             ) : null}
           </div>

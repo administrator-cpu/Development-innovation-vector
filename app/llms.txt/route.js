@@ -23,7 +23,7 @@ export function GET() {
 
 > ${siteConfig.description}
 
-${siteConfig.name} is based at ${fullAddress()}. Phone ${siteConfig.phone}, email ${siteConfig.email}. Its two focus areas are software for internet service providers (ISPs) in India and custom CRM development for Indian businesses. Every product is built, hosted in India and supported by DIV.
+${siteConfig.name} is based in ${fullAddress()}. It was founded by Harsh Jha (Founder & Director) with Ayush Pathak (Co-founder). Contact: ${siteConfig.email}. Its two focus areas are software for internet service providers (ISPs) in India and custom CRM development for Indian businesses. Every product is built, hosted in India and supported by DIV.
 
 ## Software for ISPs
 

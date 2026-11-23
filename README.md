@@ -15,7 +15,7 @@ npm run dev
 | Variable | Needed for |
 |---|---|
 | `RESEND_API_KEY` | Contact and booking emails. Missing in production → the forms return an error (leads never vanish silently). |
-| `BOOKING_FROM_EMAIL` | Sender, default `DIV <bookings@thediv.in>` (domain must be verified in Resend). |
+| `BOOKING_FROM_EMAIL` | Sender, default `DIV <info@thediv.in>` (domain must be verified in Resend). |
 | `OG_SIGNING_KEY` | Any long random string, set for **build and runtime**. Signs the text on `/og` social cards; without it, production serves only the default card. |
 | `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Optional. |
 
@@ -73,8 +73,8 @@ public/images/               see below
 - JSON-LD is one `@graph` so `Organization`, `Service` and `WebSite` cross-reference by `@id`;
   `areaServed` and `PostalAddress` carry the geographic signal, `hasOfferCatalog` enumerates
   the thirteen products as services.
-- Replace the placeholders in `lib/siteConfig.js` (phone, street, social) before shipping —
-  incomplete NAP data weakens the Organization entity.
+- Contact policy: the site publishes only `info@thediv.in`. No phone number, WhatsApp or street
+  address appears anywhere (schema included); location is city-level (Noida, Uttar Pradesh).
 
 ## Core Web Vitals
 
@@ -106,7 +106,7 @@ public/images/               see below
 
 Before launch:
 - **Legal review.** lib/legal.js is a draft for Indian law (DPDP Act 2023, IT Act 2000). Set `draft: false` after counsel signs off (the draft notice only shows in dev).
-- **N.A.P.** lib/siteConfig.js must match the Google Business Profile exactly (address format, phone format).
+- **Contact details.** lib/siteConfig.js publishes the email only; do not add a phone number or street address back.
 - **Founder portrait:** public/images/team/harsh-jha.jpg, then swap the initials block in app/about/page.jsx.
 
 ## Images pulled from the live repo (administrator-cpu/DIV)

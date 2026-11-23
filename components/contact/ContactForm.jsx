@@ -171,7 +171,7 @@ export default function ContactForm() {
           <span aria-hidden="true" className="mt-px inline-flex h-5 w-5 flex-none items-center justify-center rounded-full bg-rose text-[11px] font-semibold text-white">!</span>
           <span>
             {formError}{' '}
-            <a href={`tel:${siteConfig.phoneHref}`} className="underline underline-offset-2">Or call {siteConfig.phone}</a>.
+            <a href={`mailto:${siteConfig.email}`} className="underline underline-offset-2">Or email {siteConfig.email}</a>.
           </span>
         </div>
       ) : null}

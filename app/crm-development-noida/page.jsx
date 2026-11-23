@@ -7,14 +7,14 @@ import BookingButton from '@/components/booking/BookingButton';
 import PillButton from '@/components/ui/PillButton';
 import JsonLd from '@/components/seo/JsonLd';
 import { crmHub, crmNoida as c, connectCrm } from '@/lib/crm';
-import { siteConfig, fullAddress } from '@/lib/siteConfig';
+import { siteConfig } from '@/lib/siteConfig';
 import { orgRef, pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: { absolute: `${c.metaTitle} | ${siteConfig.name}` },
   description: c.metaDescription,
   ogTitle: 'Custom CRM development in Noida',
-  ogSub: 'C6/28, Sector 31, Noida',
+  ogSub: 'Built, hosted and supported from Noida',
   path: c.path,
 });
 
@@ -58,16 +58,12 @@ export default function CrmNoidaPage() {
       </section>
 
       <section className="mx-auto max-w-[1320px] px-5 pt-16 sm:px-10 sm:pt-24">
-        <Reveal className="grid grid-cols-1 gap-6 rounded-[22px] bg-[#F3F0E9] p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <address className="flex flex-col gap-2 not-italic">
-            <span className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">Our Noida office</span>
-            <span className="text-[clamp(20px,2vw,26px)] leading-[1.25] font-medium tracking-[-0.02em]">{fullAddress()}</span>
-            <a href={`tel:${siteConfig.phoneHref}`} className="text-[15px] text-ink underline-offset-4 hover:underline">{siteConfig.phone}</a>
-            <span className="text-[14px] text-muted">{siteConfig.hours.label}</span>
-          </address>
-          <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-[14.5px] font-medium underline underline-offset-4">
-            Open in Google Maps ↗
+        <Reveal className="flex flex-col gap-2 rounded-[22px] bg-[#F3F0E9] p-6 sm:p-10">
+          <span className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">Based in Noida</span>
+          <a href={`mailto:${siteConfig.email}`} className="text-[clamp(20px,2vw,26px)] leading-[1.25] font-medium tracking-[-0.02em] underline-offset-4 hover:underline">
+            {siteConfig.email}
           </a>
+          <span className="text-[14px] text-muted">Write to us and an engineer replies within one business day.</span>
         </Reveal>
         <p className="mt-8 max-w-[70ch] text-[14.5px] leading-[1.6] text-muted">
           Run an ISP or network business? Start with <Link href={connectCrm.path} className="text-ink underline underline-offset-4">Connect CRM</Link>.
@@ -75,7 +71,7 @@ export default function CrmNoidaPage() {
         </p>
       </section>
 
-      <CtaBand source="crm-noida" title="Come and see us in Sector 31." accent="Or book a call from your desk." />
+      <CtaBand source="crm-noida" title="Talk to the team in Noida." accent="Book a call from your desk." />
     </InnerPage>
   );
 }

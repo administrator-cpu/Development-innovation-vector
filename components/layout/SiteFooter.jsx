@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { footerColumns } from '@/lib/content';
-import { siteConfig, fullAddress } from '@/lib/siteConfig';
+import { siteConfig } from '@/lib/siteConfig';
 import CookieSettingsButton from '@/components/consent/CookieSettingsButton';
 
 export default function SiteFooter() {
@@ -14,8 +14,6 @@ export default function SiteFooter() {
             Built, hosted and monitored by one team in India.
           </p>
           <address className="mt-5 flex flex-col gap-1.5 text-[13px] leading-[1.5] text-muted not-italic">
-            <span>{fullAddress()}</span>
-            <a href={`tel:${siteConfig.phoneHref}`} className="hover:text-ink">{siteConfig.phone}</a>
             <a href={`mailto:${siteConfig.email}`} className="hover:text-ink">{siteConfig.email}</a>
           </address>
         </div>

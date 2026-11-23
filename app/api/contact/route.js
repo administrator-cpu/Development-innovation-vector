@@ -15,7 +15,7 @@ export async function POST(request) {
   }
 
   if (rateLimited(`contact:${clientIp(request)}`)) {
-    return Response.json({ ok: false, error: 'Too many messages. Please call or WhatsApp us.' }, { status: 429 });
+    return Response.json({ ok: false, error: 'Too many messages. Please email us at info@thediv.in.' }, { status: 429 });
   }
   if (body.website) return Response.json({ ok: true }); // honeypot
 
@@ -39,7 +39,7 @@ export async function POST(request) {
     await sendEmail({ to: siteConfig.email, replyTo: q.email, ...enquiryInternalEmail(q) });
   } catch (err) {
     console.error('[contact] send failed', err);
-    return Response.json({ ok: false, error: 'We could not send your message. Please call or WhatsApp us.' }, { status: 502 });
+    return Response.json({ ok: false, error: 'We could not send your message. Please email us at info@thediv.in.' }, { status: 502 });
   }
   await sendEmail({ to: q.email, replyTo: siteConfig.email, ...enquiryCustomerEmail(q) }).catch((err) =>
     console.error('[contact] confirmation failed', err)

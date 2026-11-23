@@ -110,13 +110,13 @@ The comparison article (#2) compares approaches, not prices, so it doesn't break
 
 ## Off-site (not code)
 
-- [ ] Google Business Profile at C6/28, Sector 31, Noida, as a service-area business for NCR. No keywords in the business name.
+- [ ] Google Business Profile as a service-area business for NCR (address hidden). No keywords in the business name.
 - [ ] Listings: Clutch, GoodFirms, Justdial, IndiaMART, Sulekha, LinkedIn. Same N.A.P. as `lib/siteConfig.js`.
 - [ ] Capterra, G2, GetApp, SoftwareSuggest, Techjockey listings for Connect CRM, after the name is settled. Real user reviews only.
 - [ ] Keep the app (fab5connect.com dashboard/login) `noindex`; that lives in the Connect CRM app repo.
 - [ ] Cross-link: Samadhan, Bharat Radius and TR-069 sites link to their Connect CRM integration pages, and back.
 - [ ] Search Console: submit the sitemap, then URL Inspection → Request Indexing for each new page.
-- [ ] GA4: mark booking submits, WhatsApp clicks and tel: clicks as conversions. Booking sources are tagged (`crm-hub:*`, `connect-crm:*`, `navbar-menu:*`).
+- [ ] GA4: mark booking submits and mailto: clicks as conversions. Booking sources are tagged (`crm-hub:*`, `connect-crm:*`, `navbar-menu:*`).
 
 ## Publishing cadence
 

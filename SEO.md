@@ -40,7 +40,7 @@ Rules for any new image: lowercase words joined by hyphens, name what's in the p
 - **Clean URLs**: lowercase, hyphenated, no trailing slash. Old/guessable URLs 301 to the canonical page (`/about-us`, `/case-studies/*`, `/services/<slug>`, `/privacy-policy` …).
 - **Core Web Vitals**: the hero image loads with priority and AVIF/WebP. Inner-page H1s appear through a CSS animation, so they no longer wait for JS. Fonts are self-hosted and shift-free. Internal links use `next/link` for prefetching. Scripts are deferred. Images cache for a year.
 - **Mobile**: the product table scrolls sideways on small screens instead of squeezing six columns. Tap targets are 44px or larger.
-- **Errors**: `not-found.jsx` (404 with links), `error.jsx` (retry), `global-error.jsx`. The contact form has inline field errors, an error banner with a phone fallback, and a success state.
+- **Errors**: `not-found.jsx` (404 with links), `error.jsx` (retry), `global-error.jsx`. The contact form has inline field errors, an error banner with an email fallback, and a success state.
 
 ## 3. Launch checklist (you)
 
@@ -50,7 +50,7 @@ Rules for any new image: lowercase words joined by hyphens, name what's in the p
    - URL Inspection → *Request indexing* for `/`, `/services`, the 4 service pages and `/contact`
    - Check *Page experience* and *Core Web Vitals* after 28 days
 3. **Bing Webmaster Tools**: import from Search Console (one click), or set `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
-4. **Google Business Profile**: the name, address and phone must match `siteConfig` character for character. Set the category to *Software company*, add the website, 10+ photos and your services.
+4. **Google Business Profile**: set it up as a service-area business (address hidden) and use the same name and website as `siteConfig`. Set the category to *Software company*, add the website, 10+ photos and your services.
 5. **Validate**: [Rich Results Test](https://search.google.com/test/rich-results) on `/`, a service page and a case study. Also run [PageSpeed Insights](https://pagespeed.web.dev) on mobile (aim for LCP under 2.5 s, INP under 200 ms, CLS under 0.1).
 6. Add HSTS preload at hstspreload.org once HTTPS is stable on every subdomain.
 
@@ -63,7 +63,7 @@ Aim for relevance over volume. Never buy links, use PBNs or join link exchanges;
 - Indian B2B directories: JustDial, IndiaMART, Sulekha, TradeIndia
 - Software directories: Clutch.co, GoodFirms, DesignRush, TechBehemoths, The Manifest. Ask 3–5 clients for Clutch reviews, since reviews drive rankings there.
 - LinkedIn company page, Crunchbase, GitHub organisation, Instagram (already linked), YouTube
-- Use exactly the same name, address and phone everywhere.
+- Use exactly the same name, website and email (info@thediv.in) everywhere.
 
 **Months 2–3: proof-based content**
 - Publish each case study as a long-form article on LinkedIn and Medium or Dev.to, with a canonical link back to `/work/<slug>`

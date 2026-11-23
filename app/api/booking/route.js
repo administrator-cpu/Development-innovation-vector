@@ -60,7 +60,7 @@ export async function POST(request) {
   } catch (err) {
     console.error('[booking] send failed', err);
     return Response.json(
-      { ok: false, error: 'We could not send the confirmation. Please try WhatsApp.' },
+      { ok: false, error: 'We could not send the confirmation. Please email us at info@thediv.in.' },
       { status: 502 }
     );
   }

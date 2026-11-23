@@ -20,40 +20,24 @@ export function SiteSchema() {
     logo: { '@type': 'ImageObject', url: `${siteConfig.url}${siteConfig.logo}` },
     image: `${siteConfig.url}${siteConfig.ogImage}`,
     foundingDate: String(siteConfig.foundingYear),
-    founder: { '@type': 'Person', name: 'Harsh Jha' },
+    founder: siteConfig.founders.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.role })),
     description: siteConfig.description,
     email: siteConfig.email,
-    telephone: siteConfig.phone,
     foundingLocation: { '@type': 'Place', name: 'India' },
     sameAs: siteConfig.sameAs,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: siteConfig.address.street,
       addressLocality: siteConfig.address.city,
       addressRegion: siteConfig.address.region,
-      postalCode: siteConfig.address.postalCode,
       addressCountry: siteConfig.address.country,
     },
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        contactType: 'sales',
-        telephone: siteConfig.phone,
+        contactType: 'customer service',
         email: siteConfig.email,
         areaServed: 'IN',
         availableLanguage: ['en', 'hi'],
-      },
-      {
-        '@type': 'ContactPoint',
-        contactType: 'technical support',
-        telephone: siteConfig.phone,
-        areaServed: 'IN',
-        hoursAvailable: {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          opens: '00:00',
-          closes: '23:59',
-        },
       },
     ],
   };
@@ -88,7 +72,6 @@ export default function StructuredData() {
     availableChannel: {
       '@type': 'ServiceChannel',
       serviceUrl: `${siteConfig.url}/contact`,
-      servicePhone: siteConfig.phone,
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

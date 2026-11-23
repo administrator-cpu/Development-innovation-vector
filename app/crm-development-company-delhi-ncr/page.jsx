@@ -163,7 +163,7 @@ export default function CrmDevelopmentPage() {
         </ul>
         <p className="mt-8 max-w-[70ch] text-[14.5px] leading-[1.6] text-muted">
           We work with businesses across {NCR_AREAS.slice(0, -1).join(', ')} and {NCR_AREAS.at(-1)}, from our office in{' '}
-          <Link href={crmNoida.path} className="text-ink underline underline-offset-4">Sector 31, Noida</Link>, with{' '}
+          <Link href={crmNoida.path} className="text-ink underline underline-offset-4">Noida</Link>, with{' '}
           <Link href={crmLandings.delhi.path} className="text-ink underline underline-offset-4">setup and training across Delhi</Link>. Wondering about budget? Read{' '}
           <Link href={`/blog/${blogPosts[0].slug}`} className="text-ink underline underline-offset-4">what custom CRM development costs in India</Link>.
         </p>
