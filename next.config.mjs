@@ -82,7 +82,7 @@ const nextConfig = {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           // One CSP header: a second entry with the same key replaced the first, so
           // upgrade-insecure-requests was silently dropped.
-          { key: 'Content-Security-Policy', value: "upgrade-insecure-requests; frame-ancestors 'self' https://harsh-jha.vercel.app" },
+          { key: 'Content-Security-Policy', value: "upgrade-insecure-requests; frame-ancestors 'self'" },
         ],
       },
       {

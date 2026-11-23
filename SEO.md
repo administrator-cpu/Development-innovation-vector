@@ -23,7 +23,6 @@ Put these in `public/`. The code already points at these paths with alt text wri
 | `images/shots/samadhan-helpdesk-app-ticket-detail-sla.png` | 360×740 (2× = 720×1480) | App screenshot |
 | `images/shots/samadhan-helpdesk-app-ticket-list.png` | 360×740 (2×) | App screenshot |
 | `images/contact-div-software-development-noida.jpg` | 2400×1200 | Contact band background |
-| `images/team/harsh-jha-founder-div.jpg` | 800×800 | Founder portrait (About page) |
 
 Generated for you, no file needed: social share image `/og` (a separate one per page), favicon `/icon`, Apple touch icon `/apple-icon`.
 
