@@ -37,7 +37,7 @@ export default function SiteFooter() {
       <div aria-hidden="true" className="mt-4 h-0.5 rounded-sm bg-[linear-gradient(90deg,#FF0B55_0%,#FF7A5C_46%,#FFB03B_100%)]" />
 
       <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-3.5 pt-4">
-        <span className="font-mono text-[10px] tracking-[0.14em] text-muted">© {new Date().getFullYear()} DEVELOPMENT INNOVATION VECTOR PVT LTD</span>
+        <span className="font-mono text-[10px] tracking-[0.14em] text-muted">© {new Date().getFullYear()} DIV PVT LTD</span>
         {siteConfig.cin ? <span className="font-mono text-[10px] tracking-[0.14em] text-muted">CIN {siteConfig.cin}</span> : null}
         <CookieSettingsButton className="cursor-pointer font-mono text-[10px] tracking-[0.14em] text-muted underline underline-offset-4 hover:text-ink" />
         <span className="font-mono text-[10px] tracking-[0.1em] text-[#2A2730]">powered by DIV &lt;/&gt;</span>

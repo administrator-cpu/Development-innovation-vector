@@ -31,7 +31,7 @@ Not legal advice. Have counsel review `lib/legal.js` (every doc is marked `draft
 ## Audit of live site (thediv.in, repo administrator-cpu/DIV) — 1 Nov 2026
 
 Fixed in this codebase:
-- Product app links carried over (Connect CRM → fab5connect.com, Samadhan → samadhan.fab5connect.com, BahiKhata → tool-bahi-khataa.vercel.app), plus TR-069, Remote desktop, Samadhan Play Store, eHastakshar.
+- Product app links carried over (Connect CRM → fab5connect.com, Samadhan → samadhan.fab5connect.com, BahiKhata → tool-bahi-khataa.vercel.app), plus TR-069, Remote desktop, Samadhan Play Store, divsign.
 - Social profiles (LinkedIn, Instagram, Facebook) added to structured data `sameAs`.
 - 301 redirects for live URLs with no page here: /products, /products/:slug, /support, /reviews, /careers, /data-deletion, /copyright.
 - Google verification token matches the live site.

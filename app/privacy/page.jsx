@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   "title": "Privacy Policy — DPDP Act 2023",
-  "description": "How Development Innovation Vector Pvt Ltd collects, uses and protects personal data under India's Digital Personal Data Protection Act, 2023.",
+  "description": "How DIV Pvt Ltd collects, uses and protects personal data under India's Digital Personal Data Protection Act, 2023.",
   "path": "/privacy"
 });
 

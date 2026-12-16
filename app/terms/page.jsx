@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   "title": "Terms of Service",
-  "description": "Terms governing use of thediv.in, operated by Development Innovation Vector Private Limited, Noida, India.",
+  "description": "Terms governing use of thediv.in, operated by DIV Private Limited, Noida, India.",
   "path": "/terms"
 });
 

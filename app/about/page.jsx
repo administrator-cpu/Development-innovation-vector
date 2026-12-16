@@ -10,7 +10,7 @@ import { orgRef, pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'About DIV — Software Development Team in Noida',
   description:
-    'DIV (Development Innovation Vector Pvt Ltd) is a Noida engineering team that builds, hosts and runs business software on a 99.9% uptime SLA. Co-founded in 2026 by Ayush Pathak.',
+    'DIV is a Noida engineering team that builds, hosts and runs business software on a 99.9% uptime SLA. Co-founded in 2026 by Ayush Pathak.',
   ogSub: 'A small team that answers its own phone.',
   path: '/about',
 });
